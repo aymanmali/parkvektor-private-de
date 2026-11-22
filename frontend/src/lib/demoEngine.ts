@@ -324,7 +324,7 @@ function createInitialState(): DemoState {
 
   const mpvEntry = weekdayStart.toISOString();
   const mpvExit = new Date(weekdayStart.getTime() + (5 * 60 + 35) * 60_000).toISOString();
-  const mpvDeadline = new Date(weekdayStart.getTime() + 54 * 3600_000).toISOString();
+  const mpvDeadline = new Date(now.getTime() + 36 * 3600_000).toISOString();
 
   const bxyEntry = new Date(now.getTime() - 75 * 60_000).toISOString();
 

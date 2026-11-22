@@ -138,7 +138,7 @@ def seed_demo_data(db: Session) -> dict[str, str]:
         captured_at=weekday_start,
         vendor="edge_ai",
     )
-    process_camera_pass(
+    out_mpv = process_camera_pass(
         db,
         site=site,
         lane=exit_lane,
@@ -149,6 +149,10 @@ def seed_demo_data(db: Session) -> dict[str, str]:
         captured_at=weekday_start + timedelta(hours=5, minutes=35),
         vendor="axis",
     )
+    # Keep demo PayLater window active even when seeded on Sunday evening (>48h after Friday exit)
+    if out_mpv.session is not None:
+        out_mpv.session.pay_later_deadline_at = now + timedelta(hours=36)
+        db.commit()
 
     # 2. Currently parked ACTIVE vehicle inside the mall (entered 75 min ago)
     process_camera_pass(
